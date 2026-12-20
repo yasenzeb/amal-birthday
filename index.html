@@ -27,7 +27,7 @@
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html,body{height:100%}
-  html{background:#08060F}
+  html{background:#08060F;overflow-x:hidden}
   body{
     margin:0;
     color:var(--ink);
@@ -110,7 +110,7 @@
   .words-pin .inner{max-width:720px}
   .words .line{
     margin:0;font-family:"Cairo",sans-serif;font-weight:500;
-    font-size:clamp(1.15rem,4.8vw,1.8rem);line-height:2;text-align:center;color:#FFF8EC;
+    font-size:clamp(1.55rem,6.6vw,2.45rem);line-height:1.85;text-align:center;color:#FFF8EC;
     opacity:0;transform:translateY(26px) scale(.97);filter:blur(6px);
     transition:opacity .65s ease, transform .65s cubic-bezier(.16,.86,.24,1), filter .65s ease;
     transition-delay:calc(.25s + var(--i, 0) * .22s);
