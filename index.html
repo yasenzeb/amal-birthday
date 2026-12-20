@@ -105,7 +105,7 @@
   .reveal{opacity:0;transform:translateY(34px) scale(.975);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.86,.24,1)}
   .reveal.in{opacity:1;transform:none}
 
-  .wordsblock{width:100%;margin-top:14px}
+  .wordsblock{width:100%;margin-bottom:6px}
   #wordsInner{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
   #wordsInner .line{
     margin:0;font-family:-apple-system,"SF Pro Display","Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:800;
@@ -299,6 +299,7 @@
 
   <section class="sec count" id="countSection">
     <div class="inner">
+      <div class="wordsblock" id="wordsSection"><div id="wordsInner"></div></div>
       <div class="kicker reveal" id="kicker">باقي على</div>
       <div class="date-line reveal"><b id="dateText">7 مارس</b></div>
       <section class="countdown" id="countdown" aria-label="الوقت الباقي على عيد الميلاد">
@@ -310,7 +311,6 @@
       </section>
       <div class="track" aria-hidden="true"><span id="bar"></span></div>
       <div class="track-cap reveal" id="trackCap">كل سنة بتعدّي، وده اليوم اللي مستنيينه</div>
-      <div class="wordsblock" id="wordsSection"><div id="wordsInner"></div></div>
     </div>
   </section>
 
