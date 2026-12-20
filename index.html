@@ -105,7 +105,17 @@
   .reveal{opacity:0;transform:translateY(34px) scale(.975);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.86,.24,1)}
   .reveal.in{opacity:1;transform:none}
 
-  .words .line{margin:0;font-family:"Cairo",sans-serif;font-weight:500;font-size:clamp(1.15rem,4.8vw,1.8rem);line-height:2;text-align:center;color:#FFF8EC}
+  .words{min-height:auto;display:block;padding:0;height:175svh}
+  .words-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 clamp(16px,4.5vw,30px)}
+  .words-pin .inner{max-width:720px}
+  .words .line{
+    margin:0;font-family:"Cairo",sans-serif;font-weight:500;
+    font-size:clamp(1.15rem,4.8vw,1.8rem);line-height:2;text-align:center;color:#FFF8EC;
+    opacity:0;transform:translateY(26px) scale(.97);filter:blur(6px);
+    transition:opacity .65s ease, transform .65s cubic-bezier(.16,.86,.24,1), filter .65s ease;
+    transition-delay:calc(.25s + var(--i, 0) * .22s);
+  }
+  .words .in .line{opacity:1;transform:none;filter:blur(0)}
   .words .line + .line{margin-top:clamp(14px,3vw,22px)}
   .words .line.soft{color:var(--ink-soft);font-weight:300;font-size:clamp(1rem,4vw,1.4rem)}
   .words .divider{width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(239,190,122,0),var(--amber),rgba(239,190,122,0));margin:clamp(18px,4vw,26px) auto}
@@ -252,7 +262,9 @@
   </section>
 
   <section class="sec words" id="wordsSection" hidden>
-    <div class="inner reveal" id="wordsInner"></div>
+    <div class="words-pin">
+      <div class="inner" id="wordsInner"></div>
+    </div>
   </section>
 
   <section class="sec count" id="countSection">
@@ -309,7 +321,7 @@ const CONFIG = {
   // ⬇️ سكشن الكلام اللي بينزل بعده — ياسين هيبعت النصوص.
   // كل عنصر في المصفوفة = سطر. سيبها فاضية لحد ما النصوص تيجي، والسكشن مش هيظهر خالص.
   // لو عايز سطر خفيف بلون أفتح: اكتبه كـ { text: "...", soft: true }
-  words: [],
+  words: ["أنا أقولك"],
 
   // العدّاد
   countdownKicker: "باقي على",
@@ -462,6 +474,7 @@ const CONFIG = {
       var line = document.createElement("p");
       line.className = "line" + (item && item.soft ? " soft" : "");
       line.textContent = typeof item === "string" ? item : (item.text || "");
+      line.style.setProperty("--i", i);
       el.wordsInner.appendChild(line);
       if (i < CONFIG.words.length - 1) {
         var div = document.createElement("div");
@@ -683,6 +696,48 @@ const CONFIG = {
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   }, { passive: true });
+})();
+</script>
+
+<script>
+/* حركة مربوطة بالسكرول: سكشن الكلام يثبت والكلام يتكشف مع الحركة، وكروت العدّاد تطلع بالسكرول */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+  var wordsSec = document.getElementById("wordsSection");
+  var wordsInner = document.getElementById("wordsInner");
+  var lines = [].slice.call(wordsInner.querySelectorAll(".line"));
+  var units = [].slice.call(document.querySelectorAll(".unit"));
+  var countSec = document.getElementById("countSection");
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  var ticking = false;
+  function frame() {
+    var vh = window.innerHeight || 800;
+    if (wordsSec && !wordsSec.hidden && lines.length) {
+      var r = wordsSec.getBoundingClientRect();
+      var p = clamp(-r.top / Math.max(1, r.height - vh));
+      for (var i = 0; i < lines.length; i++) {
+        var q = clamp(p * (lines.length + 1) - i);
+        lines[i].style.opacity = q;
+        lines[i].style.transform = "translate3d(0," + ((1 - q) * 36).toFixed(1) + "px,0) scale(" + (0.955 + 0.045 * q).toFixed(3) + ")";
+        lines[i].style.filter = "blur(" + ((1 - q) * 7).toFixed(1) + "px)";
+      }
+    }
+    if (countSec && units.length) {
+      var rc = countSec.getBoundingClientRect();
+      var pc = clamp((vh - rc.top) / (vh * 0.72));
+      for (var k = 0; k < units.length; k++) {
+        var q2 = clamp(pc * (units.length + 1.7) - k * 1.15);
+        units[k].style.opacity = q2;
+        units[k].style.transform = "translate3d(0," + ((1 - q2) * 46).toFixed(1) + "px,0) scale(" + (0.9 + 0.1 * q2).toFixed(3) + ")";
+      }
+    }
+    ticking = false;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("load", onScroll);
+  frame();
 })();
 </script>
 </body>
