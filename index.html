@@ -64,12 +64,12 @@
 
   main{display:block;padding:0;position:relative;z-index:1}
   .sec{
-    position:relative;z-index:1;min-height:100svh;
+    position:relative;z-index:1;min-height:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:clamp(56px,12vh,110px) clamp(16px,4.5vw,30px);
+    padding:clamp(52px,7vh,72px) clamp(14px,4vw,28px);
   }
-  .sec .inner{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:clamp(20px,4vw,32px)}
-  .sec.hero{justify-content:center;gap:clamp(18px,4vw,28px)}
+  .sec .inner{width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:26px}
+  .sec.hero{min-height:100dvh;justify-content:center;gap:clamp(18px,4vw,26px);padding:56px clamp(16px,4.5vw,28px) 72px}
 
   .ornament{display:flex;align-items:center;gap:10px;color:var(--amber);font-size:12.5px;letter-spacing:.28em;opacity:0;animation:fadeUp .7s .05s ease forwards}
   .ornament .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
@@ -104,22 +104,20 @@
   .reveal{opacity:0;transform:translateY(34px) scale(.975);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.86,.24,1)}
   .reveal.in{opacity:1;transform:none}
 
-  .words{min-height:76svh}
-  .words .inner{gap:clamp(14px,3.2vw,22px)}
-  .words .line{
+  .wordsblock{width:100%;margin-top:4px}
+  #wordsInner{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+  #wordsInner .line{
     margin:0;font-family:-apple-system,"SF Pro Display","Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:800;
-    font-size:clamp(1.75rem,8vw,3rem);line-height:1.6;text-align:center;color:#FFF3DC;
+    font-size:clamp(1.9rem,8.6vw,3.1rem);line-height:1.5;text-align:center;color:#FFF3DC;
     text-shadow:0 0 38px rgba(239,190,122,.35);
-    opacity:0;transform:translateY(26px) scale(.95);filter:blur(7px);
-    transition:opacity .6s ease, transform .75s var(--spring), filter .6s ease;
-    transition-delay:calc(.12s + var(--i, 0) * .22s);
+    opacity:0;transform:translateY(22px) scale(.96);filter:blur(6px);
+    transition:opacity .6s ease, transform .7s var(--spring), filter .6s ease;
+    transition-delay:calc(.1s + var(--i, 0) * .18s);
   }
-  .words .in .line{opacity:1;transform:none;filter:blur(0)}
-  .words .line + .line{margin-top:clamp(14px,3vw,22px)}
-  .words .line.soft{color:var(--ink-soft);font-weight:300;font-size:clamp(1rem,4vw,1.4rem)}
-  .words .divider{width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(239,190,122,0),var(--amber),rgba(239,190,122,0));margin:clamp(18px,4vw,26px) auto}
-
-  .count .inner{gap:clamp(18px,3.6vw,26px)}
+  #wordsInner.in .line{opacity:1;transform:none;filter:blur(0)}
+  #wordsInner .line.soft{color:var(--ink-soft);font-weight:300;font-size:clamp(1.1rem,4.4vw,1.6rem)}
+  #wordsInner .divider{width:46px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(239,190,122,0),var(--amber),rgba(239,190,122,0));margin:6px auto}
+  .count .inner{gap:26px}
   .kicker{font-size:clamp(12.5px,3.6vw,15px);color:var(--ink-soft);letter-spacing:.14em}
   .date-line{
     display:inline-flex;align-items:center;gap:9px;font-size:clamp(13px,3.6vw,15.5px);
@@ -129,13 +127,13 @@
   }
   .date-line b{font-family:"Cairo",sans-serif;font-weight:700;font-size:1.1em;color:#FFF3DC}
 
-  .countdown{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.7vw,12px)}
+  .countdown{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,2vw,12px)}
   .unit{
     position:relative;overflow:hidden;
     background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
     border:1px solid var(--line);border-radius:clamp(13px,3.4vw,20px);
-    padding:clamp(14px,4vw,24px) 2px clamp(12px,3.2vw,17px);
-    min-height:clamp(84px,22vw,118px);
+    padding:clamp(16px,4.4vw,26px) 2px clamp(13px,3.4vw,18px);
+    min-height:clamp(96px,25vw,132px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
     box-shadow:0 26px 50px -30px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.22);
     backdrop-filter:blur(14px) saturate(140%);
@@ -160,13 +158,13 @@
   }
   .num{
     font-family:"Cairo",sans-serif;font-weight:800;
-    font-size:clamp(1.3rem,6.4vw,2.5rem);line-height:1.05;
+    font-size:clamp(1.6rem,7.8vw,2.8rem);line-height:1.05;
     font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#FFFCF5;
     text-shadow:0 0 26px rgba(239,190,122,.35);
     transition:transform .22s ease;
   }
   .num.tick{transform:translateY(-3px) scale(1.04)}
-  .label{font-size:clamp(9.5px,2.7vw,12.5px);color:var(--ink-soft);letter-spacing:.08em}
+  .label{font-size:clamp(10px,2.9vw,13px);color:var(--ink-soft);letter-spacing:.08em}
 
   .track{width:min(100%,420px);height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
   .track span{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(270deg,var(--mint),var(--amber));box-shadow:0 0 18px rgba(239,190,122,.7);transition:width 1s ease}
@@ -214,134 +212,8 @@
   .yt-wrap iframe{width:100%;height:100%;border:0}
 
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
-  /* كارت الـ QR */
-  .qrsec{min-height:auto;padding-top:clamp(36px,8vh,70px);padding-bottom:clamp(64px,13vh,110px)}
-  .qr-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
-  .qr-wrap::before{
-    content:"";position:absolute;width:min(86vw,360px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle, rgba(255,111,165,.30), rgba(255,111,165,0) 68%);
-    filter:blur(18px);z-index:-1;
-  }
-  .qr-card{
-    width:min(74vw,300px);padding:16px;border-radius:30px;
-    background:linear-gradient(180deg,#FFF8FC,#FFE8F2);
-    box-shadow:0 34px 70px -32px rgba(232,86,140,.75), 0 0 0 1px rgba(255,255,255,.7) inset, 0 0 0 8px rgba(255,255,255,.06);
-  }
-  .qr-card svg{display:block;width:100%;height:auto;border-radius:12px}
-  .qr-cap{font-size:13px;color:var(--ink-soft);letter-spacing:.02em;text-align:center}
-
-  .player{
-    position:fixed;z-index:7;inset-inline:0;bottom:0;
-    display:flex;flex-direction:column;align-items:center;
-    padding:0 12px calc(12px + env(safe-area-inset-bottom, 0px));
-    pointer-events:none;
-  }
-  .player > *{pointer-events:auto}
-  /* الحالة المصغّرة: بيل زجاجي */
-  .ppill{
-    align-self:center;display:flex;align-items:center;gap:10px;
-    padding:6px 14px 6px 6px;border-radius:99px;cursor:pointer;color:#FFF3DC;
-    border:1px solid var(--glass-line);
-    background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
-    backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
-    box-shadow:0 22px 46px -26px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.36);
-    font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;
-    transition:transform .28s var(--spring), opacity .3s ease;
-  }
-  .ppill:active{transform:scale(.95)}
-  .ppill-art{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.32)}
-  .ppill-art img{width:100%;height:100%;object-fit:cover;display:block}
-  .ppill-icon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(239,190,122,.18);color:var(--amber);flex:none}
-  .ppill-icon svg{width:13px;height:13px}
-  .ppill.hide{opacity:0;transform:translateY(14px) scale(.94);pointer-events:none}
-  /* الحالة المفتوحة: كارت */
-  .pcard{
-    width:min(100%,520px);position:relative;display:none;
-    border-radius:30px;padding:14px 16px 0;
-    border:1px solid var(--glass-line);
-    background:linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.06));
-    backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);
-    box-shadow:0 34px 66px -30px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.08);
-    transform-origin:bottom center;
-  }
-  .pcard.open{display:block;animation:cardUp .5s var(--spring) both}
-  .pc-collapse{
-    position:absolute;top:9px;inset-inline-end:11px;width:28px;height:28px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:rgba(255,243,220,.72);
-    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);
-  }
-  .pc-collapse svg{width:14px;height:14px}
-  .pc-top{display:flex;align-items:center;gap:12px;padding-inline-end:30px}
-  .pc-art{width:54px;height:54px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.34);box-shadow:0 12px 26px -14px rgba(0,0,0,.95)}
-  .pc-art img{width:100%;height:100%;object-fit:cover;display:block}
-  .pc-meta{min-width:0}
-  .pc-title{
-    font-family:-apple-system,"SF Pro Display","Cairo",sans-serif;font-weight:700;font-size:14.5px;color:#FFF8EC;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .pc-title .dot{color:var(--amber);margin:0 5px;opacity:.85}
-  .pc-sub{font-size:11px;color:rgba(255,243,220,.5);margin-top:2px;letter-spacing:.04em}
-  .pc-controls{display:flex;align-items:center;justify-content:center;gap:clamp(20px,7vw,34px);padding:6px 0 10px}
-  .pc-btn{background:none;border:0;padding:8px;color:#FFF3DC;display:grid;place-items:center;cursor:pointer;transition:transform .22s var(--spring), color .2s ease}
-  .pc-btn:active{transform:scale(.86)}
-  .pc-btn svg{width:22px;height:22px}
-  .pc-play{
-    width:56px;height:56px;border-radius:50%;color:#FFF8EC;
-    background:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.10));
-    border:1px solid rgba(255,255,255,.36);
-    box-shadow:0 14px 30px -16px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .pc-play svg{width:19px;height:19px}
-  .pc-wave{display:flex;align-items:flex-end;justify-content:center;gap:2.5px;height:32px;margin:0 -16px;padding:0 14px 11px;overflow:hidden}
-  .pc-wave i{flex:1 1 0;max-width:5px;height:100%;border-radius:3px;background:linear-gradient(180deg,var(--amber-2),#E4733F);transform-origin:bottom;transform:scaleY(.18);animation:wave 1.5s ease-in-out infinite;opacity:.85}
-  .pc-wave.paused i{animation-play-state:paused;opacity:.35}
-  @keyframes wave{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}
-  @keyframes pulse{0%{transform:scale(.9);opacity:.8}70%{transform:scale(1.3);opacity:0}100%{opacity:0}}
-
-  @media (max-width:360px){
-    .countdown{gap:4px}
-    .unit{border-radius:11px;padding:11px 1px 9px;min-height:76px}
-    .label{letter-spacing:0}
-  }
-  @media (min-width:820px){
-    .hero h1{max-width:16ch}
-    .count .inner{max-width:660px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    h1 .w{opacity:1;transform:none;filter:none}
-    .unit{opacity:1;transform:none}
-    .reveal{opacity:1;transform:none}
-    .ornament,.foot{opacity:1}
-  }
-
-  /* ===== لمسة iOS: زجاج مموّه واضح، حواف كبيرة، وحركة سبرينج ===== */
-  :root{--spring:cubic-bezier(.2,1.14,.32,1);--glass-line:rgba(255,255,255,.22)}
-  h1{font-family:-apple-system,"SF Pro Display","SF Pro Text","Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:800;letter-spacing:-.01em}
-  .unit{
-    border-radius:clamp(18px,4.8vw,27px);
-    border:1px solid var(--glass-line);
-    background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
-    backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
-    box-shadow:0 28px 64px -34px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08);
-    transition:opacity .5s ease, transform .7s var(--spring);
-  }
-  .num{font-family:-apple-system,"SF Pro Display","Cairo",sans-serif;font-weight:700;letter-spacing:-.02em}
-  .date-line{
-    border:1px solid rgba(255,255,255,.24);
-    background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
-    backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-    color:#FFF3DC;border-radius:99px;
-  }
-  .celebration{
-    border-radius:clamp(26px,6.4vw,36px);
-    border:1px solid var(--glass-line);
-    background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
-    backdrop-filter:blur(36px) saturate(190%);-webkit-backdrop-filter:blur(36px) saturate(190%);
-  }
-  .photo{border-radius:clamp(18px,4.6vw,26px);background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03))}
   .reveal{transition:opacity .6s ease, transform .8s var(--spring)}
-  .words .line{transition:opacity .5s ease, transform .65s var(--spring), filter .5s ease}
+  #wordsInner .line{transition:opacity .5s ease, transform .65s var(--spring), filter .5s ease}
 </style>
 </head>
 <body>
@@ -360,10 +232,6 @@
     <div class="hint"><span>تحت</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
-  <section class="sec words" id="wordsSection">
-    <div class="inner" id="wordsInner"></div>
-  </section>
-
   <section class="sec count" id="countSection">
     <div class="inner">
       <div class="kicker reveal" id="kicker">باقي على</div>
@@ -377,6 +245,7 @@
       </section>
       <div class="track" aria-hidden="true"><span id="bar"></span></div>
       <div class="track-cap reveal" id="trackCap">كل سنة بتعدّي، وده اليوم اللي مستنيينه</div>
+      <div class="wordsblock" id="wordsSection"><div id="wordsInner"></div></div>
     </div>
   </section>
 
@@ -399,12 +268,7 @@
     </div>
   </section>
 
-  <section class="sec qrsec" id="qrSection">
-    <div class="qr-wrap">
-      <div class="qr-card"><svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6FA5"/><stop offset="1" stop-color="#D62A6B"/></linearGradient></defs><path fill="url(#qg)" d="M4 4h7v1h-7zM13 4h4v1h-4zM18 4h1v1h-1zM20 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h2v1h-2zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h2v1h-2zM17 6h1v1h-1zM19 6h2v1h-2zM26 6h1v1h-1zM29 6h2v1h-2zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h2v1h-2zM19 7h2v1h-2zM22 7h1v1h-1zM24 7h2v1h-2zM27 7h1v1h-1zM29 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM23 8h2v1h-2zM29 8h2v1h-2zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h2v1h-2zM22 9h4v1h-4zM29 9h2v1h-2zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM14 11h4v1h-4zM23 11h1v1h-1zM27 11h3v1h-3zM31 11h2v1h-2zM7 12h2v1h-2zM10 12h2v1h-2zM13 12h2v1h-2zM16 12h3v1h-3zM23 12h1v1h-1zM28 12h2v1h-2zM32 12h1v1h-1zM37 12h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h3v1h-3zM18 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h2v1h-2zM29 13h4v1h-4zM35 13h2v1h-2zM6 14h2v1h-2zM10 14h1v1h-1zM13 14h2v1h-2zM22 14h2v1h-2zM25 14h5v1h-5zM31 14h4v1h-4zM36 14h1v1h-1zM40 14h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM16 15h2v1h-2zM19 15h4v1h-4zM25 15h2v1h-2zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h3v1h-3zM36 15h3v1h-3zM40 15h1v1h-1zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h2v1h-2zM13 16h2v1h-2zM17 16h4v1h-4zM23 16h6v1h-6zM32 16h1v1h-1zM34 16h2v1h-2zM40 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h7v1h-7zM20 17h4v1h-4zM25 17h1v1h-1zM27 17h2v1h-2zM31 17h3v1h-3zM36 17h1v1h-1zM38 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h2v1h-2zM15 18h2v1h-2zM19 18h3v1h-3zM23 18h2v1h-2zM28 18h2v1h-2zM31 18h1v1h-1zM33 18h2v1h-2zM37 18h4v1h-4zM8 19h2v1h-2zM11 19h1v1h-1zM15 19h2v1h-2zM18 19h4v1h-4zM25 19h2v1h-2zM28 19h1v1h-1zM32 19h3v1h-3zM37 19h3v1h-3zM5 20h3v1h-3zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM18 20h4v1h-4zM28 20h2v1h-2zM31 20h1v1h-1zM34 20h1v1h-1zM38 20h3v1h-3zM5 21h1v1h-1zM8 21h2v1h-2zM11 21h1v1h-1zM15 21h1v1h-1zM17 21h3v1h-3zM22 21h2v1h-2zM26 21h1v1h-1zM28 21h1v1h-1zM30 21h2v1h-2zM33 21h1v1h-1zM35 21h1v1h-1zM37 21h3v1h-3zM5 22h2v1h-2zM8 22h3v1h-3zM13 22h1v1h-1zM15 22h1v1h-1zM20 22h3v1h-3zM25 22h1v1h-1zM27 22h6v1h-6zM35 22h1v1h-1zM38 22h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM15 23h2v1h-2zM19 23h2v1h-2zM22 23h1v1h-1zM25 23h3v1h-3zM29 23h1v1h-1zM31 23h3v1h-3zM35 23h1v1h-1zM37 23h1v1h-1zM8 24h3v1h-3zM14 24h7v1h-7zM23 24h1v1h-1zM25 24h1v1h-1zM27 24h2v1h-2zM30 24h1v1h-1zM32 24h1v1h-1zM34 24h1v1h-1zM36 24h2v1h-2zM11 25h2v1h-2zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM25 25h8v1h-8zM35 25h2v1h-2zM9 26h2v1h-2zM13 26h2v1h-2zM19 26h5v1h-5zM26 26h2v1h-2zM29 26h1v1h-1zM31 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h2v1h-2zM25 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM31 27h5v1h-5zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h3v1h-3zM18 28h5v1h-5zM26 28h4v1h-4zM34 28h1v1h-1zM12 29h1v1h-1zM15 29h2v1h-2zM19 29h2v1h-2zM24 29h2v1h-2zM30 29h3v1h-3zM12 30h1v1h-1zM15 30h2v1h-2zM18 30h1v1h-1zM22 30h8v1h-8zM31 30h1v1h-1zM13 31h2v1h-2zM19 31h5v1h-5zM25 31h1v1h-1zM27 31h1v1h-1zM15 32h2v1h-2zM21 32h3v1h-3zM25 32h1v1h-1zM28 32h2v1h-2zM18 33h1v1h-1zM20 33h2v1h-2zM23 33h2v1h-2zM4 34h7v1h-7zM22 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM19 35h2v1h-2zM22 35h3v1h-3zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM22 36h2v1h-2zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM4 40h7v1h-7z"/></svg></div>
-      <div class="qr-cap" id="qrCap"></div>
-    </div>
-  </section>
+
 </main>
 
 <div class="yt-wrap" aria-hidden="true"><div id="ytFrame"></div></div>
@@ -466,8 +330,7 @@ const CONFIG = {
 
   photoSrc: "photo.jpg",                 // حطّ صورة بالاسم ده جنب index.html وهيظهر لوحدها
   youtubeId: "amy2fttDCb8",            // فيديو "ومالو" — عمرو دياب (قناة روتانا الرسمية)
-  showSoundButton: true,
-  qrCaption: "امسح الكود وافتح الصفحة"
+  showSoundButton: true
 };
 /* ======================================================================= */
 
@@ -553,7 +416,6 @@ const CONFIG = {
     name: document.getElementById("name"),
     wordsInner: document.getElementById("wordsInner"),
     wordsSection: document.getElementById("wordsSection"),
-    qrCap: document.getElementById("qrCap"),
     kicker: document.getElementById("kicker"),
     dateText: document.getElementById("dateText"),
     trackCap: document.getElementById("trackCap"),
@@ -640,8 +502,6 @@ const CONFIG = {
     }
     box.appendChild(frag);
   })();
-
-  if (el.qrCap) { el.qrCap.textContent = CONFIG.qrCaption || ""; }
 
   /* ---------- الظهور عند السكرول ---------- */
   var reveals = [];
