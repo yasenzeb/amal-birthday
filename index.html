@@ -250,6 +250,40 @@
     .reveal{opacity:1;transform:none}
     .ornament,.foot{opacity:1}
   }
+
+  /* ===== لمسة iOS: زجاج مموّه واضح، حواف كبيرة، وحركة سبرينج ===== */
+  :root{--spring:cubic-bezier(.2,1.14,.32,1);--glass-line:rgba(255,255,255,.22)}
+  h1{font-family:-apple-system,"SF Pro Display","SF Pro Text","Cairo","IBM Plex Sans Arabic",sans-serif;font-weight:800;letter-spacing:-.01em}
+  .unit{
+    border-radius:clamp(18px,4.8vw,27px);
+    border:1px solid var(--glass-line);
+    background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+    backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
+    box-shadow:0 28px 64px -34px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08);
+    transition:opacity .5s ease, transform .7s var(--spring);
+  }
+  .num{font-family:-apple-system,"SF Pro Display","Cairo",sans-serif;font-weight:700;letter-spacing:-.02em}
+  .date-line{
+    border:1px solid rgba(255,255,255,.24);
+    background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+    color:#FFF3DC;border-radius:99px;
+  }
+  .celebration{
+    border-radius:clamp(26px,6.4vw,36px);
+    border:1px solid var(--glass-line);
+    background:linear-gradient(180deg, rgba(255,255,255,.17), rgba(255,255,255,.06));
+    backdrop-filter:blur(36px) saturate(190%);-webkit-backdrop-filter:blur(36px) saturate(190%);
+  }
+  .photo{border-radius:clamp(18px,4.6vw,26px);background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03))}
+  .sound{
+    border:1px solid var(--glass-line);
+    background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
+    backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+    box-shadow:0 22px 46px -26px rgba(0,0,0,1), inset 0 1px 0 rgba(255,255,255,.36);
+  }
+  .reveal{transition:opacity .6s ease, transform .8s var(--spring)}
+  .words .line{transition:opacity .5s ease, transform .65s var(--spring), filter .5s ease}
 </style>
 </head>
 <body>
